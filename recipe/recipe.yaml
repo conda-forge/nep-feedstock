@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: nep
-  version: "4.2.0"
+  version: "4.3.0"
 
 package:
   name: ${{ name }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://github.com/Intelligent-Data-Design-Inc/NEP/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: 18656ce4f7095f3e52234645224144d2558ff001a7444fcc9b6ed7b7e718eccd
+  sha256: ce2853e9d9c16718e32e31f682a11e41e92af2582aa9c1b6cc09955ec0cc0335
 
 build:
   number: 0
