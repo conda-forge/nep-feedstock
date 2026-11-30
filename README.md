@@ -7,15 +7,16 @@ Home: https://github.com/Intelligent-Data-Design-Inc/NEP
 
 Package license: Apache-2.0
 
-Summary: Scientific format readers (PDB, mmCIF, FITS, PDS4) for NetCDF-C
+Summary: Scientific format readers (PDB, mmCIF, FITS, PDS4, GeoTIFF) for NetCDF-C
 
 Development: https://github.com/Intelligent-Data-Design-Inc/NEP
 
 NEP (NetCDF Expansion Pack) adds read-only format readers to
 NetCDF-C through its User Defined Format API, so nc_open() and
-ncdump read PDB, PDBx/mmCIF, FITS and PDS4 files. Register the
-readers by appending $CONDA_PREFIX/share/.ncrc to ~/.ncrc. LZ4
-and BZIP2 compression is in the separate nep-compress package.
+ncdump read PDB, PDBx/mmCIF, FITS, PDS4 and GeoTIFF
+files. Register the readers by appending
+$CONDA_PREFIX/share/.ncrc to ~/.ncrc. LZ4 and BZIP2
+compression is in the separate nep-compress package.
 
 Current build status
 ====================
