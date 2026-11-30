@@ -20,8 +20,12 @@ fortran_compiler:
 - gfortran
 fortran_compiler_version:
 - '15'
+geotiff:
+- '1.7'
 hdf5:
 - 1.14.6
+libtiff:
+- '4.7'
 libxml2:
 - '2.15'
 libxml2_devel:

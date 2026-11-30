@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: nep
-  version: "4.2.0"
+  version: "4.3.0"
 
 package:
   name: ${{ name }}
@@ -10,10 +10,10 @@ package:
 
 source:
   url: https://github.com/Intelligent-Data-Design-Inc/NEP/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: 18656ce4f7095f3e52234645224144d2558ff001a7444fcc9b6ed7b7e718eccd
+  sha256: ce2853e9d9c16718e32e31f682a11e41e92af2582aa9c1b6cc09955ec0cc0335
 
 build:
-  number: 1
+  number: 0
   skip:
     - not linux
 
@@ -35,6 +35,8 @@ requirements:
     - cfitsio
     - libxml2
     - libxml2-devel
+    - geotiff
+    - libtiff
 
 tests:
   - script:
@@ -44,22 +46,24 @@ tests:
       - test -f $PREFIX/lib/libncmmcif${SHLIB_EXT}
       - test -f $PREFIX/lib/libncfits${SHLIB_EXT}
       - test -f $PREFIX/lib/libncpds4${SHLIB_EXT}
+      - test -f $PREFIX/lib/libncgeotiff${SHLIB_EXT}
       - test -f $PREFIX/lib/cmake/NEP/NEPConfig.cmake
       - test -f $PREFIX/share/.ncrc
-      - test ! -e $PREFIX/lib/libncgeotiff${SHLIB_EXT}
       - test ! -e $PREFIX/lib/libncdicom${SHLIB_EXT}
-      - test ! -e $PREFIX/lib/libncnextcdf4${SHLIB_EXT}
+      - test ! -e $PREFIX/lib/libncnxcdf${SHLIB_EXT}
       - test ! -e $PREFIX/lib/libnep.a
       - NCRCENV_RC=$PREFIX/share/.ncrc ncdump -h test/data/PDB/1GAB.pdb
       - NCRCENV_RC=$PREFIX/share/.ncrc ncdump -h test/data/mmCIF/4HHB.cif
       - NCRCENV_RC=$PREFIX/share/.ncrc ncdump -h test/data/WFPC2u5780205r_c0fx.fits
       - NCRCENV_RC=$PREFIX/share/.ncrc ncdump -h test/data/PDS4/general/test_table_binary.xml
+      - NCRCENV_RC=$PREFIX/share/.ncrc ncdump -h test/data/ABBA_2022_C61_HNL.tif
     files:
       source:
         - test/data/PDB/1GAB.pdb
         - test/data/mmCIF/4HHB.cif
         - test/data/WFPC2u5780205r_c0fx.fits
         - test/data/PDS4/general/test_table_binary.xml
+        - test/data/ABBA_2022_C61_HNL.tif
     requirements:
       run:
         - libnetcdf
@@ -69,13 +73,14 @@ about:
   repository: https://github.com/Intelligent-Data-Design-Inc/NEP
   license: Apache-2.0
   license_file: LICENSE.txt
-  summary: Scientific format readers (PDB, mmCIF, FITS, PDS4) for NetCDF-C
+  summary: Scientific format readers (PDB, mmCIF, FITS, PDS4, GeoTIFF) for NetCDF-C
   description: |
     NEP (NetCDF Expansion Pack) adds read-only format readers to
     NetCDF-C through its User Defined Format API, so nc_open() and
-    ncdump read PDB, PDBx/mmCIF, FITS and PDS4 files. Register the
-    readers by appending $CONDA_PREFIX/share/.ncrc to ~/.ncrc. LZ4
-    and BZIP2 compression is in the separate nep-compress package.
+    ncdump read PDB, PDBx/mmCIF, FITS, PDS4 and GeoTIFF
+    files. Register the readers by appending
+    $CONDA_PREFIX/share/.ncrc to ~/.ncrc. LZ4 and BZIP2
+    compression is in the separate nep-compress package.
 
 extra:
   recipe-maintainers:
